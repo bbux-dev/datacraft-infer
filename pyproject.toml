@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datacraft-infer"
+version = "0.1.0"
+description = "Infers datacraft Data Specs from example data"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE.txt"]
+authors = [{ name = "Brian Buxton", email = "bbux.dev@gmail.com" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Build Tools",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+dependencies = [
+    "datacraft>=0.14.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=6.2.2",
+    "pytest-cov>=2.11.1",
+    "pytest-mock>=3.6.1",
+    "pycodestyle",
+    "mypy>=0.910",
+]
+
+[project.urls]
+Homepage = "https://github.com/bbux-dev/datacraft-infer"
+Changelog = "https://github.com/bbux-dev/datacraft-infer/blob/main/CHANGES.md"
+
+[tool.setuptools.packages.find]
+include = ["datacraft_infer*"]
+
+[tool.setuptools.package-data]
+datacraft_infer = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[[tool.mypy.overrides]]
+# an editable install of datacraft is not visible to mypy
+module = ["datacraft", "datacraft.*"]
+ignore_missing_imports = true
